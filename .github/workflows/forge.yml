@@ -1,0 +1,39 @@
+name: Forge deploy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @forge/cli && npm install
+      - run: forge settings set usage-analytics false
+      - name: Register app (first run only)
+        run: |
+          if grep -q APP_ID_PLACEHOLDER manifest.yml; then
+            sed -i 's/id: APP_ID_PLACEHOLDER/id: ari:cloud:ecosystem::app\/00000000-0000-0000-0000-000000000000/' manifest.yml
+            forge register "Decision Trail" --personal --accept-terms --non-interactive --verbose
+            git config user.name "decision-trail-bot"
+            git config user.email "bot@users.noreply.github.com"
+            git add manifest.yml
+            git commit -m "Register Forge app id [skip ci]"
+            git push
+          fi
+      - run: forge lint --non-interactive || true
+      - run: forge deploy --non-interactive -e development --verbose
+      - name: Install on demo site (Jira)
+        run: forge install --demo-site -p Jira -e development --confirm-scopes --non-interactive || forge install --demo-site -p Jira -e development --upgrade --confirm-scopes --non-interactive
+      - name: Install on demo site (Confluence)
+        continue-on-error: true
+        run: forge install --demo-site -p Confluence -e development --confirm-scopes --non-interactive || forge install --demo-site -p Confluence -e development --upgrade --confirm-scopes --non-interactive
+      - run: forge install list --non-interactive || true
