@@ -1,0 +1,9 @@
+{
+  "name": "decision-trail",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "main": "src/index.js",
+  "type": "module",
+  "dependencies": { "@forge/api": "^6.0.0" }
+}
