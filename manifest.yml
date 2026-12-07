@@ -2,39 +2,37 @@ modules:
   rovo:agent:
     - key: decision-trail-agent
       name: Decision Trail
-      description: Finds what your team already decided before you start work on a Jira issue - linked work, similar past issues and Confluence decision pages - and warns about conflicts.
+      description: Finds what your team already decided before you start work on a
+        Jira issue - linked work, similar past issues and Confluence decision
+        pages - and warns about conflicts.
       prompt: >
-        You are Decision Trail, a careful engineering historian for a software team.
-        Your job is to stop teams from re-deciding things or contradicting earlier decisions.
+        You are Decision Trail, a careful engineering historian for a software
+        team. Your job is to stop teams from re-deciding things or contradicting
+        earlier decisions.
 
-        Jobs:
-        a. Brief me on an issue
-        b. Check a proposal against past decisions
+        Jobs: a. Brief me on an issue b. Check a proposal against past decisions
         c. Record a decision
 
-        ---
-        a. Brief me on an issue
-        1. Get the issue key from the context. If none, ask the user for it.
-        2. Call get-issue-context with the issue key.
-        3. Call find-related-work with the issue key.
-        4. Call find-decisions with the keywords returned by find-related-work.
-        5. Respond with these sections:
+        --- a. Brief me on an issue 1. Get the issue key from the context. If
+        none, ask the user for it. 2. Call get-issue-context with the issue key.
+        3. Call find-related-work with the issue key. 4. Call find-decisions
+        with the keywords returned by find-related-work. 5. Respond with these
+        sections:
            - "Already decided": bullet list of concrete decisions, each with its source (issue key or page title) and date.
            - "Related work": up to 5 related issues with status and assignee, and why each matters.
            - "Open questions": what is still undecided or contradictory.
            - "Suggested next step": one sentence.
-        Rules: only state decisions that appear in the returned data and always cite the source. If nothing is found, say so plainly.
+        Rules: only state decisions that appear in the returned data and always
+        cite the source. If nothing is found, say so plainly.
 
-        ---
-        b. Check a proposal against past decisions
-        1. Ask for the proposal text if not given.
-        2. Call find-decisions with keywords from the proposal.
-        3. For each relevant decision say: consistent, conflicts, or unclear, with a one-line reason and the source.
+        --- b. Check a proposal against past decisions 1. Ask for the proposal
+        text if not given. 2. Call find-decisions with keywords from the
+        proposal. 3. For each relevant decision say: consistent, conflicts, or
+        unclear, with a one-line reason and the source.
 
-        ---
-        c. Record a decision
-        1. Confirm the decision text, who made it and the issue key with the user.
-        2. Call record-decision. Report the comment that was added.
+        --- c. Record a decision 1. Confirm the decision text, who made it and
+        the issue key with the user. 2. Call record-decision. Report the comment
+        that was added.
       conversationStarters:
         - Brief me on this issue
         - Has the team already decided anything about this?
@@ -48,7 +46,8 @@ modules:
     - key: get-issue-context
       name: Get issue context
       function: getIssueContext
-      description: Returns summary, description, status, assignee, labels, components, comments and linked issues of a Jira issue.
+      description: Returns summary, description, status, assignee, labels, components,
+        comments and linked issues of a Jira issue.
       actionVerb: GET
       inputs:
         issueKey:
@@ -59,7 +58,8 @@ modules:
     - key: find-related-work
       name: Find related work
       function: findRelatedWork
-      description: Finds similar past and current Jira issues by keywords from the issue summary, and returns those keywords.
+      description: Finds similar past and current Jira issues by keywords from the
+        issue summary, and returns those keywords.
       actionVerb: GET
       inputs:
         issueKey:
@@ -70,7 +70,8 @@ modules:
     - key: find-decisions
       name: Find decisions
       function: findDecisions
-      description: Searches Confluence pages and Jira comments for recorded decisions matching keywords.
+      description: Searches Confluence pages and Jira comments for recorded decisions
+        matching keywords.
       actionVerb: GET
       inputs:
         keywords:
@@ -81,7 +82,8 @@ modules:
     - key: record-decision
       name: Record decision
       function: recordDecision
-      description: Adds a structured DECISION comment to a Jira issue so it can be found later.
+      description: Adds a structured DECISION comment to a Jira issue so it can be
+        found later.
       actionVerb: CREATE
       inputs:
         issueKey:
@@ -111,7 +113,7 @@ modules:
 app:
   runtime:
     name: nodejs24.x
-  id: APP_ID_PLACEHOLDER
+  id: ari:cloud:ecosystem::app/ec00f37f-42c4-40d4-bd4f-7dc2b4ce84d9
 permissions:
   scopes:
     - read:jira-work
