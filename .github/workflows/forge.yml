@@ -22,16 +22,7 @@ jobs:
         run: |
           if grep -q APP_ID_PLACEHOLDER manifest.yml; then
             sed -i 's/id: APP_ID_PLACEHOLDER/id: ari:cloud:ecosystem::app\/00000000-0000-0000-0000-000000000000/' manifest.yml
-            forge developer-spaces list --json --non-interactive > spaces.json || echo "[]" > spaces.json
-            cat spaces.json
-            SPACE=$(grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' spaces.json | head -1)
-            if [ -z "$SPACE" ]; then
-              forge developer-spaces create "Qianji Dev" --json --non-interactive --verbose | tee created.json
-              SPACE=$(grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' created.json | head -1)
-            fi
-            echo "Developer space: $SPACE"
-            forge register "Decision Trail" -s "$SPACE" --accept-terms --non-interactive --verbose
-            rm -f spaces.json created.json
+            forge register "Decision Trail" -s 211138b4-02f9-413c-909c-3f19044423df --accept-terms --non-interactive --verbose
             git config user.name "decision-trail-bot"
             git config user.email "bot@users.noreply.github.com"
             git add manifest.yml
@@ -40,6 +31,8 @@ jobs:
           fi
       - run: forge lint --non-interactive || true
       - run: forge deploy --non-interactive -e development --verbose
+      - name: Provision demo site
+        run: forge site provision --non-interactive --verbose || true
       - name: Install on demo site (Jira)
         run: forge install --demo-site -p Jira -e development --confirm-scopes --non-interactive || forge install --demo-site -p Jira -e development --upgrade --confirm-scopes --non-interactive
       - name: Install on demo site (Confluence)
