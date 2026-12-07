@@ -22,7 +22,16 @@ jobs:
         run: |
           if grep -q APP_ID_PLACEHOLDER manifest.yml; then
             sed -i 's/id: APP_ID_PLACEHOLDER/id: ari:cloud:ecosystem::app\/00000000-0000-0000-0000-000000000000/' manifest.yml
-            forge register "Decision Trail" --personal --accept-terms --non-interactive --verbose
+            forge developer-spaces list --json --non-interactive > spaces.json || echo "[]" > spaces.json
+            cat spaces.json
+            SPACE=$(grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' spaces.json | head -1)
+            if [ -z "$SPACE" ]; then
+              forge developer-spaces create "Qianji Dev" --json --non-interactive --verbose | tee created.json
+              SPACE=$(grep -oE '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}' created.json | head -1)
+            fi
+            echo "Developer space: $SPACE"
+            forge register "Decision Trail" -s "$SPACE" --accept-terms --non-interactive --verbose
+            rm -f spaces.json created.json
             git config user.name "decision-trail-bot"
             git config user.email "bot@users.noreply.github.com"
             git add manifest.yml
