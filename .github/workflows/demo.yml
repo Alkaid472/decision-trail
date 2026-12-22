@@ -1,0 +1,29 @@
+name: Demo data and action run
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['demo-runner.mjs', '.github/workflows/demo.yml']
+permissions:
+  contents: write
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    env:
+      FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+      FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node demo-runner.mjs
+      - name: Commit demo output
+        run: |
+          rm -f forge-api-shim.mjs index.local.mjs
+          git config user.name "decision-trail-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add demo
+          git commit -m "Demo data and action run output [skip ci]" || true
+          git pull --rebase || true
+          git push
