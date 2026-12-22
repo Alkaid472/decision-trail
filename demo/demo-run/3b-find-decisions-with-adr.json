@@ -1,0 +1,84 @@
+{
+  "step": "3b-find-decisions",
+  "action": "findDecisions",
+  "runner": "local runner, same code path (src/index.js with @forge/api shim calling the live site REST API)",
+  "input": {
+    "keywords": "rate limiting payments gateway per-ip"
+  },
+  "output": {
+    "confluence": [
+      {
+        "title": "ADR-007: Rate limiting for the Payments API",
+        "excerpt": "Status\nAccepted\nDecision\nDECISION: Rate limiting for the public Payments API is enforced only at the API gateway with a token bucket of 100 requests per minute per API key. Services must not add their own per-IP rate limiting; partners sit behind shared NAT and per-IP limits caused the 2025 settlement outage.\nConsequences\nClients receive HTTP 429 with Retry-",
+        "lastModified": "2026-12-22T12:51:19.000Z",
+        "url": "/spaces/ENGS/pages/6258690/ADR-007+Rate+limiting+for+the+Payments+API"
+      },
+      {
+        "title": "Dashloop Synchronization Architecture",
+        "excerpt": "Overview\nThe Dashloop product enables synchronization between mobile and web platforms, ensuring real-time data flow through APIs and WebSockets. This bidirectional synchronization allows changes on either platform to be instantly reflected on the other. Dashloop utilizes Conflict-Free Replicated Datatypes (CRDTs) to manage concurrent updates, ensuring consi",
+        "lastModified": "2026-02-20T16:39:22.000Z",
+        "url": "/spaces/ENGS/pages/2555930/Dashloop+Synchronization+Architecture"
+      },
+      {
+        "title": "How Do I Freeze or Unfreeze My Tally Card?",
+        "excerpt": "If you’ve lost your card, don’t recognize a transaction, or just want to pause usage for a while, you can instantly freeze your card to keep your money safe.\nWhile your card is frozen, you won’t be able to use it for any transactions. When you’re ready, you can unfreeze it just as easily.\nHow to Freeze or Unfreeze Your Card\nFrom the App or Web:\nGo to your Ca",
+        "lastModified": "2025-09-05T17:27:52.000Z",
+        "url": "/spaces/TK/pages/1409079/How+Do+I+Freeze+or+Unfreeze+My+Tally+Card"
+      },
+      {
+        "title": "How Do I Send Money With Tally",
+        "excerpt": "To send money with Tally, you’ll first need to sign up . We’ll ask for your email address, and you’ll create a password.\nWe’ll also need to verify you before you are able to send money. Check what information we need and how long verification takes here .\nHow to send money",
+        "lastModified": "2025-09-04T19:47:56.000Z",
+        "url": "/spaces/TK/pages/1409075/How+Do+I+Send+Money+With+Tally"
+      },
+      {
+        "title": "How Do I Use My Tally Card With Samsung Pay",
+        "excerpt": "This article covers where you can use the Tally card with Samsung Pay, how to set up and how to use it. For general information about how to use Samsung Pay, visit the Samsung Support website .\nCan I add my Tally card to Samsung Pay?\nYou can add your Tally card to Samsung Pay if your card was issued in the US or UK. If",
+        "lastModified": "2025-07-18T06:49:46.000Z",
+        "url": "/spaces/TK/pages/1409451/How+Do+I+Use+My+Tally+Card+With+Samsung+Pay"
+      },
+      {
+        "title": "How Do I Use My Tally Card With Google Pay",
+        "excerpt": "This article covers where you can use the Tally card with Google Pay, how to set up, and how to use it. For general information about how to use or manage your cards on Google Pay, visit the Google Pay Help website .\nCan I add my Tally card to Google Pay?\nAt the moment, you can add your card to Google Pay if t",
+        "lastModified": "2025-07-18T06:49:34.000Z",
+        "url": "/spaces/TK/pages/1409716/How+Do+I+Use+My+Tally+Card+With+Google+Pay"
+      },
+      {
+        "title": "How Do I Receive Money From Goat With Tally",
+        "excerpt": "GOAT is a platform where individuals and businesses can list and sell authentic sneakers, apparel, and accessories. Users can receive their payments in USD to their Tally account.\nAs a seller, you can only set and manage your seller account on the GOAT app. It operates in USD, so all fees are listed in USD. But you can transact in any of the 11 currencies li",
+        "lastModified": "2025-07-18T06:49:28.000Z",
+        "url": "/spaces/TK/pages/1409786/How+Do+I+Receive+Money+From+Goat+With+Tally"
+      },
+      {
+        "title": "Can I Receive Money Without Sharing My Tally Account Details",
+        "excerpt": "In this article, we’ll cover the different ways that you can receive money to your Tally account without using your account details. If you want to receive to your Tally account details learn more here .\nOnce you open a balance you can receive money to your Tally account through your:\nemail address or phone n",
+        "lastModified": "2025-07-18T06:49:15.000Z",
+        "url": "/spaces/TK/pages/1409645/Can+I+Receive+Money+Without+Sharing+My+Tally+Account+Details"
+      }
+    ],
+    "jiraDecisionComments": [
+      {
+        "issue": "PAY-3",
+        "summary": "Add per-IP rate limiting to the Payments API login endpoint",
+        "author": "唐千机",
+        "created": "2026-12-22T02:08:23.513-0500",
+        "text": "DECISION: \nDo not add per-IP rate limiting to the login endpoint. Keep the gateway token bucket (ADR-007) and protect login with account lockout plus bot detection. (decided by Platform guild) - recorded by Decision Trail on 2026-12-22"
+      },
+      {
+        "issue": "PAY-2",
+        "summary": "Return 429 with a Retry-After header when the Payments API rate limit is hit",
+        "author": "唐千机",
+        "created": "2026-12-22T02:07:30.214-0500",
+        "text": "DECISION: Clients must honour Retry-After. We will not add server-side queuing or exponential backoff for rate limited Payments API calls. Agreed with the partner SDK team."
+      },
+      {
+        "issue": "PAY-1",
+        "summary": "Choose a rate limiting strategy for the public Payments API",
+        "author": "唐千机",
+        "created": "2026-12-22T02:07:29.679-0500",
+        "text": "DECISION: Rate limiting for the Payments API lives in the API gateway as a token bucket of 100 requests per minute per API key. No per-IP limits inside services, they break partners behind shared NAT. Decided by the Platform guild in the v3 design review."
+      }
+    ]
+  },
+  "at": "2026-12-22T12:52:22.182Z"
+}
