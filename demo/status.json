@@ -1,0 +1,143 @@
+{
+  "site": "https://one-atlas-jwpq.atlassian.net",
+  "startedAt": "2026-12-22T07:07:15.028Z",
+  "auth": {
+    "https://one-atlas-jwpq.atlassian.net": 200,
+    "https://api.atlassian.com/ex/jira/{cloudId}": 200
+  },
+  "cloudId": "cddcf050-b7eb-4289-b5c4-35c8582b40e1",
+  "me": {
+    "accountId": "712020:00754844-fcc1-41ca-8d38-d969f7bd3902",
+    "displayName": "唐千机"
+  },
+  "existingProjects": [
+    {
+      "key": "CLSD",
+      "name": "Commercial Legal Service Desk",
+      "style": "classic"
+    },
+    {
+      "key": "CX",
+      "name": "Core Experience",
+      "style": "next-gen"
+    },
+    {
+      "key": "DESIGN",
+      "name": "Design",
+      "style": "classic"
+    },
+    {
+      "key": "ENGS",
+      "name": "Engineering Support",
+      "style": "classic"
+    },
+    {
+      "key": "EO",
+      "name": "Employee Onboarding",
+      "style": "next-gen"
+    },
+    {
+      "key": "FAC",
+      "name": "Facilities",
+      "style": "classic"
+    },
+    {
+      "key": "HAM",
+      "name": "HAM",
+      "style": "classic"
+    },
+    {
+      "key": "HR",
+      "name": "Human Resources",
+      "style": "classic"
+    },
+    {
+      "key": "INV",
+      "name": "Inventory Management",
+      "style": "classic"
+    },
+    {
+      "key": "ITO",
+      "name": "IT Operations",
+      "style": "classic"
+    },
+    {
+      "key": "ITS",
+      "name": "IT Support",
+      "style": "classic"
+    },
+    {
+      "key": "LEO",
+      "name": "Legal Team",
+      "style": "next-gen"
+    },
+    {
+      "key": "MC",
+      "name": "Marketing Content",
+      "style": "classic"
+    },
+    {
+      "key": "MOB",
+      "name": "Mobile Application",
+      "style": "next-gen"
+    },
+    {
+      "key": "MOBL",
+      "name": "Mobile Dev",
+      "style": "classic"
+    },
+    {
+      "key": "MP",
+      "name": "Mobile Program",
+      "style": "classic"
+    },
+    {
+      "key": "MPLAT",
+      "name": "Mobile Platform",
+      "style": "next-gen"
+    },
+    {
+      "key": "MS",
+      "name": "Marketing Services",
+      "style": "classic"
+    },
+    {
+      "key": "MSD",
+      "name": "Marketing Software Development",
+      "style": "classic"
+    },
+    {
+      "key": "PLAT",
+      "name": "Platform Development",
+      "style": "classic"
+    },
+    {
+      "key": "PROC",
+      "name": "Procurement",
+      "style": "classic"
+    },
+    {
+      "key": "SALES",
+      "name": "Sales",
+      "style": "classic"
+    },
+    {
+      "key": "SECOPS",
+      "name": "Security Operations",
+      "style": "classic"
+    },
+    {
+      "key": "TALLY",
+      "name": "Tally Customer Service",
+      "style": "classic"
+    },
+    {
+      "key": "TD",
+      "name": "Tally Dev",
+      "style": "classic"
+    }
+  ],
+  "projectCreated": true,
+  "ok": true,
+  "finishedAt": "2026-12-22T07:08:23.712Z"
+}

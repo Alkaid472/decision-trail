@@ -1,0 +1,44 @@
+{
+  "step": "1-get-issue-context",
+  "action": "getIssueContext",
+  "runner": "local runner, same code path (src/index.js with @forge/api shim calling the live site REST API)",
+  "input": {
+    "issueKey": "PAY-3"
+  },
+  "output": {
+    "key": "PAY-3",
+    "summary": "Add per-IP rate limiting to the Payments API login endpoint",
+    "description": "Security asked for brute-force protection on POST /v3/login of the Payments API. Proposal: add per-IP rate limiting inside the auth service, 20 requests per minute per IP.",
+    "status": "Backlog",
+    "assignee": "Unassigned",
+    "reporter": "唐千机",
+    "labels": [
+      "decision-trail-demo"
+    ],
+    "components": [],
+    "created": "2026-12-22T02:07:27.327-0500",
+    "links": [
+      {
+        "type": "relates to",
+        "key": "PAY-1",
+        "summary": "Choose a rate limiting strategy for the public Payments API",
+        "status": "Backlog"
+      },
+      {
+        "type": "relates to",
+        "key": "PAY-2",
+        "summary": "Return 429 with a Retry-After header when the Payments API rate limit is hit",
+        "status": "Backlog"
+      },
+      {
+        "type": "blocks",
+        "key": "PAY-5",
+        "summary": "Move API gateway rate limit config to Terraform",
+        "status": "Backlog"
+      }
+    ],
+    "comments": []
+  },
+  "ms": 238,
+  "at": "2026-12-22T07:08:21.333Z"
+}

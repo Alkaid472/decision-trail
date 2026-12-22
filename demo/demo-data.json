@@ -1,0 +1,142 @@
+{
+  "site": "https://one-atlas-jwpq.atlassian.net",
+  "cloudId": "cddcf050-b7eb-4289-b5c4-35c8582b40e1",
+  "project": "PAY",
+  "issueType": "任务",
+  "label": "decision-trail-demo",
+  "issues": [
+    {
+      "role": "A",
+      "key": "PAY-1",
+      "summary": "Choose a rate limiting strategy for the public Payments API",
+      "url": "https://one-atlas-jwpq.atlassian.net/browse/PAY-1",
+      "decisionCommentId": "84900",
+      "reused": false
+    },
+    {
+      "role": "B",
+      "key": "PAY-2",
+      "summary": "Return 429 with a Retry-After header when the Payments API rate limit is hit",
+      "url": "https://one-atlas-jwpq.atlassian.net/browse/PAY-2",
+      "decisionCommentId": "84901",
+      "reused": false
+    },
+    {
+      "role": "C",
+      "key": "PAY-3",
+      "summary": "Add per-IP rate limiting to the Payments API login endpoint",
+      "url": "https://one-atlas-jwpq.atlassian.net/browse/PAY-3",
+      "decisionCommentId": null,
+      "reused": false
+    },
+    {
+      "role": "D",
+      "key": "PAY-4",
+      "summary": "Document Payments API rate limits and Retry-After in the developer portal",
+      "url": "https://one-atlas-jwpq.atlassian.net/browse/PAY-4",
+      "decisionCommentId": null,
+      "reused": false
+    },
+    {
+      "role": "E",
+      "key": "PAY-5",
+      "summary": "Move API gateway rate limit config to Terraform",
+      "url": "https://one-atlas-jwpq.atlassian.net/browse/PAY-5",
+      "decisionCommentId": null,
+      "reused": false
+    }
+  ],
+  "links": [
+    {
+      "type": "Relates",
+      "from": "PAY-3",
+      "to": "PAY-1"
+    },
+    {
+      "type": "Relates",
+      "from": "PAY-3",
+      "to": "PAY-2"
+    },
+    {
+      "type": "Relates",
+      "from": "PAY-4",
+      "to": "PAY-2"
+    },
+    {
+      "type": "Blocks",
+      "from": "PAY-5",
+      "to": "PAY-3"
+    }
+  ],
+  "confluence": {
+    "spaces": [
+      {
+        "key": "EO",
+        "name": "Employee Onboarding",
+        "type": "global"
+      },
+      {
+        "key": "TK",
+        "name": "Tally KB",
+        "type": "knowledge_base"
+      },
+      {
+        "key": "ITO",
+        "name": "IT Operations",
+        "type": "global"
+      },
+      {
+        "key": "LEGAL",
+        "name": "Legal",
+        "type": "global"
+      },
+      {
+        "key": "HR",
+        "name": "Human Resources",
+        "type": "global"
+      },
+      {
+        "key": "SECOPS",
+        "name": "Security Operations",
+        "type": "global"
+      },
+      {
+        "key": "ITS",
+        "name": "IT Support",
+        "type": "global"
+      },
+      {
+        "key": "MD",
+        "name": "Mobile Development",
+        "type": "global"
+      },
+      {
+        "key": "ENGS",
+        "name": "Engineering Support",
+        "type": "global"
+      },
+      {
+        "key": "MAR",
+        "name": "Marketing",
+        "type": "global"
+      },
+      {
+        "key": "MSD",
+        "name": "Marketing Software Development",
+        "type": "collaboration"
+      },
+      {
+        "key": "MC",
+        "name": "M0003 - CodeCrafters",
+        "type": "collaboration"
+      },
+      {
+        "key": "SPT",
+        "name": "G'day",
+        "type": "global"
+      }
+    ],
+    "error": "Confluence 410 /rest/api/content: {\"statusCode\":410,\"data\":{\"authorized\":true,\"valid\":true,\"errors\":[],\"successful\":true},\"message\":\"com.atlassian.confluence.api.service.exceptions.pagesmodes.GoneException: This deprecated endpoint has been removed.\"}"
+  },
+  "createdAt": "2026-12-22T07:07:36.052Z"
+}

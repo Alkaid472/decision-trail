@@ -1,0 +1,17 @@
+{
+  "step": "4-record-decision",
+  "action": "recordDecision",
+  "runner": "local runner, same code path (src/index.js with @forge/api shim calling the live site REST API)",
+  "input": {
+    "issueKey": "PAY-3",
+    "decision": "Do not add per-IP rate limiting to the login endpoint. Keep the gateway token bucket (ADR-007) and protect login with account lockout plus bot detection.",
+    "decidedBy": "Platform guild"
+  },
+  "output": {
+    "ok": true,
+    "issue": "PAY-3",
+    "commentId": "84902"
+  },
+  "ms": 403,
+  "at": "2026-12-22T07:08:23.712Z"
+}

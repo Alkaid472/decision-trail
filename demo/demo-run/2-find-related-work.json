@@ -1,0 +1,102 @@
+{
+  "step": "2-find-related-work",
+  "action": "findRelatedWork",
+  "runner": "local runner, same code path (src/index.js with @forge/api shim calling the live site REST API)",
+  "input": {
+    "issueKey": "PAY-3"
+  },
+  "output": {
+    "keywords": [
+      "per-ip",
+      "rate",
+      "limiting",
+      "payments",
+      "api",
+      "login"
+    ],
+    "related": [
+      {
+        "key": "PAY-5",
+        "summary": "Move API gateway rate limit config to Terraform",
+        "status": "Backlog",
+        "resolution": null,
+        "assignee": "Unassigned",
+        "updated": "2026-12-22T02:07:33.890-0500"
+      },
+      {
+        "key": "PAY-4",
+        "summary": "Document Payments API rate limits and Retry-After in the developer portal",
+        "status": "Backlog",
+        "resolution": null,
+        "assignee": "Unassigned",
+        "updated": "2026-12-22T02:07:33.055-0500"
+      },
+      {
+        "key": "PAY-2",
+        "summary": "Return 429 with a Retry-After header when the Payments API rate limit is hit",
+        "status": "Backlog",
+        "resolution": null,
+        "assignee": "Unassigned",
+        "updated": "2026-12-22T02:07:33.032-0500"
+      },
+      {
+        "key": "PAY-1",
+        "summary": "Choose a rate limiting strategy for the public Payments API",
+        "status": "Backlog",
+        "resolution": null,
+        "assignee": "Unassigned",
+        "updated": "2026-12-22T02:07:31.485-0500"
+      },
+      {
+        "key": "CX-9",
+        "summary": "Improve notification system",
+        "status": "Parking lot",
+        "resolution": null,
+        "assignee": "Unassigned",
+        "updated": "2026-07-09T06:01:46.562-0400"
+      },
+      {
+        "key": "CX-10",
+        "summary": "Implement Biometric Authentication for Enhanced Security",
+        "status": "Parking lot",
+        "resolution": null,
+        "assignee": "Unassigned",
+        "updated": "2026-07-09T06:01:46.433-0400"
+      },
+      {
+        "key": "MPLAT-6",
+        "summary": "Multi-language support",
+        "status": "Parking lot",
+        "resolution": null,
+        "assignee": "Unassigned",
+        "updated": "2026-07-09T06:01:45.813-0400"
+      },
+      {
+        "key": "MPLAT-7",
+        "summary": "Personalized recommendations",
+        "status": "Parking lot",
+        "resolution": null,
+        "assignee": "Unassigned",
+        "updated": "2026-07-09T06:01:45.710-0400"
+      },
+      {
+        "key": "MPLAT-8",
+        "summary": "Audit and clean up feature flags",
+        "status": "Parking lot",
+        "resolution": null,
+        "assignee": "Unassigned",
+        "updated": "2026-07-09T06:01:45.591-0400"
+      },
+      {
+        "key": "ITS-6263",
+        "summary": "Change Request: Dashloop – Upgrade to resolve sync errors",
+        "status": "审查",
+        "resolution": null,
+        "assignee": "Emma Paris",
+        "updated": "2026-03-09T12:07:06.094-0400"
+      }
+    ]
+  },
+  "ms": 746,
+  "at": "2026-12-22T07:08:22.079Z"
+}
